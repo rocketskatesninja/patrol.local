@@ -7,7 +7,7 @@ Every machine checked daily against published CVEs — one row per problem, wors
 with the decision recorded beside it.
 </p>
 
-![Findings](docs/screenshots/findings.jpg)
+![Overview](docs/screenshots/overview.jpg)
 
 > **This is a public showcase of the project.** It's here to show what patrol.local does — the
 > application source itself is private.
@@ -32,15 +32,26 @@ finding fixed on its own.
 
 ## The screens
 
+- **Overview** — the whole estate on one screen: a verdict, every machine on a scope, and the trend.
 - **Findings** — everything open, worst first, with the affected packages and the fix beside the one you click.
 - **Triage** — decide on one finding or many at once, and leave a note saying why.
 - **Assets** — the machines being watched, how each is checked, and a button to check one now.
+
+## Overview
+
+One verdict in words, then the detail. Each machine is a blip on the scope — the worse its
+worst open finding, the closer it sits to the centre — with the split by severity, a 30-day
+trend, the latest scans and a card per machine underneath. An email goes out when a scan turns
+up something critical that was not there before.
+
+![Overview](docs/screenshots/overview.jpg)
 
 ## Findings
 
 One row per CVE per machine, however many packages it touches. Severity and description come
 from the US National Vulnerability Database; the installed and fixed versions come from the
-machine itself.
+machine itself. For a Debian machine the detail pane offers the exact upgrade command to copy,
+and the whole list can be worked from the keyboard.
 
 ![Findings](docs/screenshots/findings.jpg)
 
