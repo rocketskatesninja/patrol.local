@@ -127,8 +127,9 @@ emailed password reset.
   not reported against every CVE their package ever had.
 - **Outside services are sent only what a lookup needs.** NVD gets CVE numbers and GitHub gets
   advisory numbers. The library audits send package names to Packagist, and names and versions
-  to npm; the network check sends product names and versions to vulners.com. What was found, and
-  what I decided about it, stays in Patrol.
+  to npm; the network check sends product names and versions to vulners.com. None of them is
+  sent the list of findings or my decisions; the only thing that carries a finding out is the
+  alert email to me.
 - **A scan only speaks for what it looked at.** Checking an app's libraries never marks a system
   package fixed, or the other way round.
 
