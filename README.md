@@ -17,8 +17,8 @@ first, with the decision recorded beside it.
 > to document the product, not to invite access to it.
 >
 > **Every machine, address and finding shown here is fake demo data**, seeded specifically for
-> these screenshots. The CVE numbers are real public ones; the machines they appear on are
-> invented.
+> these screenshots. The CVE and advisory numbers are real public ones; the machines and apps
+> they appear on are invented.
 
 ---
 
@@ -26,7 +26,8 @@ first, with the decision recorded beside it.
 
 patrol.local keeps a list of the machines I care about, checks each one on its own schedule —
 daily, weekly or monthly, at a time I choose — for published vulnerabilities that have a fix
-available, and shows the result as a short list I can act on. Each finding is triaged once — acknowledged, muted, or marked a false positive —
+available, and shows the result as a short list I can act on. On a server it can look inside the
+web apps too, at the PHP and Node libraries each one is built with. Each finding is triaged once — acknowledged, muted, or marked a false positive —
 and the decision survives every later scan. When a patch goes in, the next scan marks the
 finding fixed on its own.
 
@@ -34,6 +35,7 @@ finding fixed on its own.
 
 - **Overview** — the whole estate on one screen: a plain-words verdict, every machine, live scan output and the trend.
 - **Findings** — everything open, worst first, with how to fix the one you click and what each decision means.
+- **App libraries** — the same list for the PHP and Node libraries inside each app, with the version that fixes them.
 - **Triage** — decide on one finding or many at once, and leave a note saying why.
 - **Machines** — the machines being watched, how each is checked, when each is scanned on its own, and the output and history of every scan.
 
@@ -50,13 +52,26 @@ something critical that was not there before.
 
 ## Findings
 
-One row per CVE per machine, however many packages it touches. Severity and description come
-from the US National Vulnerability Database; the installed and fixed versions come from the
+One row per CVE per machine, however many packages it touches. For system packages, severity and
+description come from the US National Vulnerability Database; the installed and fixed versions come from the
 machine itself. The detail pane reads top to bottom — what it is, how to fix it (for a Debian machine, the exact
 upgrade command to copy), then your decision, with a line saying what each choice means. The
 whole list can be worked from the keyboard.
 
 ![Findings](docs/screenshots/findings.jpg)
+
+## App libraries
+
+System updates don't reach the libraries an app brings with it, so a server can have those
+checked as well. Composer's and npm's own audits run on the server itself, on copies of each
+app's lock files and nothing else, and only what is vulnerable comes back. A finding names the
+app, the library and the version to update to; Patrol never updates an app by itself.
+
+Packages an app lists for development only are included and marked **dev**. Some are just build
+tools, but many sites list the code they ship to visitors there, so leaving them out would hide
+real problems.
+
+![App libraries](docs/screenshots/libraries.jpg)
 
 ## Triage
 
@@ -110,12 +125,16 @@ emailed password reset.
 - **Re-scanning never undoes a decision.** Status and notes belong to the finding, not the scan.
 - **A package already at or past every known fix is not a finding** — third-party builds are
   not reported against every CVE their package ever had.
-- **Only CVE numbers leave the building** when descriptions are looked up, never which machine
-  or package they were found on.
+- **Outside services are sent only what a lookup needs.** NVD gets CVE numbers and GitHub gets
+  advisory numbers. The library audits send package names to Packagist, and names and versions
+  to npm; the network check sends product names and versions to vulners.com. What was found, and
+  what I decided about it, stays in Patrol.
+- **A scan only speaks for what it looked at.** Checking an app's libraries never marks a system
+  package fixed, or the other way round.
 
 ## Built with
 
-Laravel 13 · Inertia 3 · Vue 3 · Tailwind 4 · Vite 8 · PHP 8.5 · MariaDB · Redis · debsecan · nmap
+Laravel 13 · Inertia 3 · Vue 3 · Tailwind 4 · Vite 8 · PHP 8.5 · MariaDB · Redis · debsecan · nmap · Composer and npm audits
 
 ---
 
